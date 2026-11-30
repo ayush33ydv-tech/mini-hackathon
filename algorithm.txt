@@ -1,0 +1,54 @@
+ALGORITHM: LIBRARY MANAGEMENT PROGRAM
+=====================================
+
+A. MAIN ALGORITHM
+
+Step 1:  Start
+Step 2:  Set TOTAL = 10
+Step 3:  Initialize the arrays id[TOTAL] and title[TOTAL] with book data
+Step 4:  Set every element of available[TOTAL] to 1
+         (1 = available, 0 = issued)
+Step 5:  Display the library menu
+             1. Display All Books
+             2. Search Book
+             3. Issue Book
+             4. Return Book
+             5. Exit
+Step 6:  Read choice
+         If the input is not a number, display
+         "Please enter numbers only. Exiting." and go to Step 17
+Step 7:  If choice = 1, then
+             For i = 0 to TOTAL - 1
+                 Display id[i], title[i] and status of the book
+             Go to Step 16
+Step 8:  If choice = 5, then
+             Display "Thank you." and go to Step 16
+Step 9:  If choice < 2 or choice > 4, then
+             Display "Invalid choice. Enter 1 to 5." and go to Step 16
+Step 10: Read searchId
+         If the input is not a number, display
+         "Please enter numbers only. Exiting." and go to Step 17
+Step 11: Set pos = findBook(id, searchId)
+Step 12: If pos = -1, then
+             Display "Book not found." and go to Step 16
+Step 13: If choice = 3 (Issue), then
+             If available[pos] = 0, display "Book is already issued."
+             Else set available[pos] = 0 and
+                  display "Book issued successfully."
+Step 14: If choice = 4 (Return), then
+             If available[pos] = 1, display "Book was not issued."
+             Else set available[pos] = 1 and
+                  display "Book returned successfully."
+Step 15: Display id[pos], title[pos] and status of the book
+Step 16: If choice is not equal to 5, go to Step 5
+Step 17: Stop
+
+
+B. ALGORITHM FOR findBook(id, searchId)
+
+Step 1:  Start
+Step 2:  Set i = 0
+Step 3:  If i >= TOTAL, go to Step 6
+Step 4:  If id[i] = searchId, return i
+Step 5:  Set i = i + 1 and go to Step 3
+Step 6:  Return -1
